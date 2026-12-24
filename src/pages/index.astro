@@ -2,6 +2,7 @@
 import boardeaser from '../assets/companies/boardeaser.webp?url'
 import fortnox from '../assets/companies/fortnox.webp?url'
 import tieto from '../assets/companies/tieto.svg?url'
+import Arrow from '../components/Arrow.astro'
 import Company from '../components/Company.astro'
 import Layout from '../components/Layout.astro'
 import Phone from '../components/Phone.astro'
@@ -84,6 +85,7 @@ const smallSizes = '(min-width: 640px) min(29vw, 250px), min(57vw, 250px)'
                 />
               ))}
             </div>
+            <Arrow />
           </a>
         </li>
       ))}
@@ -97,9 +99,7 @@ const smallSizes = '(min-width: 640px) min(29vw, 250px), min(57vw, 250px)'
             <img src={project.icon} alt="" width="40" height="40" loading="lazy" />
             <h3>
               {project.name}
-              <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
-                <path d="M5 13 13 5M6.5 5H13v6.5" />
-              </svg>
+              <Arrow />
             </h3>
             <p class:list={{ long: project.short }}>{project.description}</p>
             {project.short && <p class="short">{project.short}</p>}

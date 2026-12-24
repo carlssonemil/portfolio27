@@ -34,7 +34,7 @@ A single, fast, readable page for recruiters, developers and friends: who Emil i
 
 ## Motion
 
-- Panels: phones lift slightly on hover.
+- Panels: on hover, phones lift slightly and an arrow appears in the top right corner.
 - List: light row background and a small arrow on hover. Icons stay still.
 - "Page not found": the whole page in Kvitt's colour, with a large 404 cropped at the bottom edge. The digits bob slowly.
 - The front page fades in and rises slightly from top to bottom when it loads, once, in just over a second. After that nothing on it moves by itself. All motion is off for visitors who prefer reduced motion.

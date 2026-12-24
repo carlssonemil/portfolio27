@@ -157,6 +157,7 @@ footer button:hover {
 
 .app {
   --phone: min(72%, 250px);
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: clamp(20px, 3vw, 32px);
@@ -308,18 +309,8 @@ li:first-child > .app {
   font-variant-numeric: tabular-nums;
 }
 
-.more svg {
+.more .arrow {
   display: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0;
-  transform: translate(-5px, 5px);
-  transition:
-    opacity 0.18s,
-    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (min-width: 720px) {
@@ -365,9 +356,10 @@ li:first-child > .app {
     justify-self: start;
   }
 
-  .more svg {
+  .more .arrow {
     display: block;
     position: absolute;
+    top: calc(50% - 9px);
     left: calc(100% + 6px);
   }
 }
@@ -482,7 +474,28 @@ footer {
 
 /* Hover and focus */
 
-.more a:focus-visible svg {
+.arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: translate(-5px, 5px);
+  transition:
+    opacity 0.18s,
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.app .arrow {
+  position: absolute;
+  top: clamp(12px, 1.8vw, 22px);
+  right: clamp(12px, 1.8vw, 22px);
+  width: 28px;
+  height: 28px;
+}
+
+a:focus-visible .arrow {
   opacity: 1;
   transform: none;
 }
@@ -500,7 +513,7 @@ footer {
     background: color-mix(in srgb, var(--fg) 6%, transparent);
   }
 
-  .more a:hover svg {
+  a:hover .arrow {
     opacity: 1;
     transform: none;
   }
