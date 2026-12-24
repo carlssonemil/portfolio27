@@ -1,0 +1,41 @@
+---
+import { getImage } from 'astro:assets'
+import type { Screen } from '../data/projects'
+
+interface Props {
+  screen: Screen
+  sizes: string
+  /** Load right away, for screens visible without scrolling */
+  priority?: boolean
+}
+
+const { screen, sizes, priority = false } = Astro.props
+
+const make = (src: ImageMetadata, format: 'avif' | 'webp') =>
+  getImage({ src, format, widths: [240, 360, 480, 640, 780] })
+
+const [darkAvif, darkWebp, lightAvif, lightWebp] = await Promise.all([
+  make(screen.dark, 'avif'),
+  make(screen.dark, 'webp'),
+  make(screen.light, 'avif'),
+  make(screen.light, 'webp'),
+])
+const dark = '(prefers-color-scheme: dark)'
+---
+
+<picture class="phone">
+  <source media={dark} type="image/avif" srcset={darkAvif.srcSet.attribute} sizes={sizes} />
+  <source media={dark} type="image/webp" srcset={darkWebp.srcSet.attribute} sizes={sizes} />
+  <source type="image/avif" srcset={lightAvif.srcSet.attribute} sizes={sizes} />
+  <img
+    src={lightWebp.src}
+    srcset={lightWebp.srcSet.attribute}
+    sizes={sizes}
+    alt=""
+    width={screen.light.width}
+    height={screen.light.height}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+</picture>

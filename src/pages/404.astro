@@ -1,0 +1,96 @@
+---
+import Layout from '../components/Layout.astro'
+import { highlighted } from '../data/projects'
+---
+
+<!-- Same colour as the first panel on the front page -->
+<Layout title="Page not found – Emil Carlsson" background={highlighted[0].color}>
+  <meta slot="head" name="robots" content="noindex" />
+
+  <main>
+    <h1>Page not found</h1>
+    <p>There is nothing at this address.</p>
+    <a href="/">Go to the front page</a>
+  </main>
+
+  <div class="digits" aria-hidden="true">
+    <span>4</span>
+    <span>0</span>
+    <span>4</span>
+  </div>
+</Layout>
+
+<style>
+  :global(body) {
+    background: var(--light);
+    color: #fff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(body) {
+      background: var(--dark);
+    }
+  }
+
+  main {
+    font-size: clamp(17px, 1.75vw, 20px);
+    letter-spacing: -0.014em;
+  }
+
+  h1 {
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0.3em 0;
+  }
+
+  a {
+    text-decoration-thickness: 1px;
+    text-decoration-color: #ffffff80;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  :focus-visible {
+    outline-color: currentColor;
+  }
+
+  /* Cropped by the bottom edge, like the phones on the front page */
+  .digits {
+    position: fixed;
+    inset: auto 0 -0.28em;
+    display: flex;
+    justify-content: center;
+    font-size: min(50vw, 70svh);
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .digits span {
+    animation: bob 5s ease-in-out infinite;
+  }
+
+  .digits span + span {
+    margin-left: -0.035em;
+  }
+
+  .digits span:nth-child(2) {
+    animation-delay: 0.35s;
+  }
+
+  .digits span:nth-child(3) {
+    animation-delay: 0.7s;
+  }
+
+  @keyframes bob {
+    50% {
+      transform: translateY(-0.08em);
+    }
+  }
+</style>

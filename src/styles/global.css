@@ -1,0 +1,520 @@
+@font-face {
+  font-family: Inter;
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Arial stretched to Inter's proportions, so text doesn't jump when Inter arrives */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107.06%;
+  ascent-override: 90.49%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --fg: #15171a;
+  --soft: #5f636b;
+  --bezel: #fff;
+  --edge: #15171a2b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0c;
+    --fg: #f1f2f4;
+    --soft: #9da0a8;
+    --bezel: #050506;
+    --edge: #ffffff33;
+  }
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(28px, 5.6vw, 80px) clamp(22px, 5vw, 72px);
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    400 16px/1.5 Inter,
+    'Inter Fallback',
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Intro */
+
+header {
+  max-width: 30em;
+  font-size: clamp(17px, 1.75vw, 20px);
+  letter-spacing: -0.014em;
+}
+
+header h1 {
+  font-weight: 600;
+}
+
+header p {
+  margin-top: 0.5em;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+/* Icon and name stay on the same line */
+.company {
+  color: var(--fg);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.company img {
+  display: inline;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.2em;
+  border-radius: 3px;
+  vertical-align: -0.08em;
+}
+
+.company span {
+  text-decoration-line: underline;
+}
+
+.company span,
+footer a,
+footer button {
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.company:hover span,
+footer a:hover,
+footer button:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Highlighted apps */
+
+.apps {
+  display: grid;
+  gap: clamp(12px, 2vw, 24px);
+  margin-top: clamp(32px, 5vw, 60px);
+}
+
+.app {
+  --phone: min(72%, 250px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+  height: clamp(380px, 46vw, 560px);
+  padding: clamp(20px, 2.6vw, 34px) clamp(20px, 2.6vw, 34px) 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--light);
+  color: #fff;
+  text-decoration: none;
+}
+
+li:first-child > .app {
+  --phone: 44%;
+  /* Follows the width, so the phones are always cropped by the bottom edge */
+  height: min(64px + 78vw, 420px);
+}
+
+.app h2 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.app p {
+  max-width: 36ch;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.phones {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(12px, 2.4vw, 28px);
+}
+
+.phone {
+  flex: none;
+  width: var(--phone);
+  padding: clamp(3px, 0.5vw, 6px);
+  border-radius: 12.5% / 5.9%;
+  background: var(--bezel);
+  box-shadow: 0 0 0 1px var(--edge);
+  transition: transform 0.45s cubic-bezier(0.2, 0.85, 0.2, 1);
+}
+
+.phone + .phone {
+  margin-top: clamp(28px, 5vw, 64px);
+  transition-delay: 0.04s;
+}
+
+.phone img {
+  width: 100%;
+  height: auto;
+  border-radius: 10.4% / 4.8%;
+}
+
+@media (prefers-color-scheme: dark) {
+  .app {
+    background: var(--dark);
+  }
+}
+
+@media (min-width: 640px) {
+  .apps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .apps li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  li:first-child > .app {
+    --phone: clamp(150px, 22vw, 270px);
+    flex-direction: row;
+    justify-content: space-between;
+    height: clamp(320px, 42vw, 520px);
+  }
+
+  li:first-child > .app h2 {
+    margin-bottom: 8px;
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  li:first-child > .app p {
+    font-size: clamp(16px, 1.6vw, 19px);
+  }
+}
+
+/* Other projects */
+
+.more {
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+.more a {
+  display: grid;
+  grid-template-columns: 40px max-content 1fr;
+  gap: 2px 16px;
+  align-items: center;
+  margin: 0 -12px;
+  padding: 16px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.more img {
+  grid-row: span 2;
+  width: 40px;
+  height: 40px;
+}
+
+.more h3 {
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.more p {
+  grid-column: 2 / -1;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* Phones get the short description, so every project fits on two lines */
+@media (max-width: 479.98px) {
+  .more .long {
+    display: none;
+  }
+}
+
+@media (min-width: 480px) {
+  .more .short {
+    display: none;
+  }
+}
+
+/* Next to the name, so the description has the right side to itself */
+.more time {
+  grid-area: 1 / 3;
+  margin-left: -8px;
+  color: var(--soft);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.more svg {
+  display: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: translate(-5px, 5px);
+  transition:
+    opacity 0.18s,
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (min-width: 720px) {
+  /* Icon, name, space, description, space, year. The two spaces are equal,
+     and every row shares the same columns through subgrid. */
+  .more {
+    display: grid;
+    grid-template-columns: 32px max-content 1fr max-content 1fr max-content;
+    column-gap: 16px;
+  }
+
+  .more li,
+  .more a {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .more a {
+    padding-block: 11px;
+  }
+
+  .more img {
+    grid-row: auto;
+    width: 32px;
+    height: 32px;
+  }
+
+  .more p {
+    grid-column: 4;
+    font-size: 16px;
+  }
+
+  .more time {
+    grid-area: 1 / 6;
+    margin-left: 0;
+    font-size: 16px;
+  }
+
+  /* Outside the name's width, so it doesn't count towards the spacing */
+  .more h3 {
+    position: relative;
+    justify-self: start;
+  }
+
+  .more svg {
+    display: block;
+    position: absolute;
+    left: calc(100% + 6px);
+  }
+}
+
+/* Contact */
+
+/* Reversed, so the links end up above the copyright on phones */
+footer {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: clamp(32px, 4.6vw, 60px);
+}
+
+footer p {
+  color: var(--soft);
+}
+
+.links {
+  display: flex;
+  gap: 20px;
+}
+
+.email {
+  position: relative;
+}
+
+.email button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration-line: underline;
+  cursor: pointer;
+  user-select: text;
+}
+
+#copied:not(:empty) {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 2px 8px #0000001a;
+  font-size: 14px;
+  white-space: nowrap;
+  translate: -50%;
+  animation: appear 0.2s ease-out;
+}
+
+/* Check mark */
+#copied:not(:empty)::before {
+  width: 6px;
+  height: 11px;
+  margin: -3px 0 0 3px;
+  border: solid #0e9f63;
+  border-width: 0 2px 2px 0;
+  content: '';
+  rotate: 45deg;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* The page fades in from top to bottom, once */
+
+header,
+.apps li,
+.more,
+footer {
+  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.apps li:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.apps li:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.apps li:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.more {
+  animation-delay: 0.4s;
+}
+
+footer {
+  animation-delay: 0.5s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Hover and focus */
+
+.more a:focus-visible svg {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .app:hover .phone {
+    transform: translateY(-12px);
+  }
+
+  .more a {
+    transition: background-color 0.2s;
+  }
+
+  .more a:hover {
+    background: color-mix(in srgb, var(--fg) 6%, transparent);
+  }
+
+  .more a:hover svg {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .app:hover .phone {
+    transform: none;
+  }
+}

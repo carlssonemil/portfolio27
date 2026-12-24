@@ -1,0 +1,46 @@
+# Subfolders and subdomains on the same hosting inherit this file,
+# so the rules below are limited to what they are meant for.
+
+AddType image/avif .avif
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+ErrorDocument 404 /404.html
+
+# Always check for a new version of the front page
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache" "expr=%{HTTP_HOST} == 'emilcarlsson.se' && %{REQUEST_URI} =~ m#^/(index\.html)?$#"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # One address for the front page: https, without www.
+  # Subfolders are left alone, since other projects load files from them.
+  RewriteCond %{HTTP_HOST} ^(www\.)?emilcarlsson\.se$ [NC]
+  RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
+  RewriteCond %{HTTPS}%{HTTP:X-Forwarded-Proto} !(^on|https$)
+  RewriteRule ^$ https://emilcarlsson.se/ [R=301,L]
+
+  # Subdomains: unknown addresses open that subdomain's own index.html.
+  # Apps with their own page addresses, such as Lyrics, may rely on this.
+  RewriteCond %{HTTP_HOST} !^(www\.)?emilcarlsson\.se$ [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Copied unchanged from the live server, where it was already in place. Probably
+# added by the hosting company, so keep it as it is.
+<If " %{ENV:G1_RUNTIME} == 'static' ">
+    <If " -d %{REQUEST_FILENAME} || %{REQUEST_FILENAME} =~ /.*\.php$/ ">
+        Require all denied
+    </If>
+    <If " ! -f %{REQUEST_FILENAME} ">
+        <IfModule mod_rewrite.c>
+            RewriteEngine On
+            RewriteRule .* - [R=404,L]
+        </IfModule>
+    </If>
+</If>

@@ -1,0 +1,5 @@
+dist
+.astro
+.vite
+package-lock.json
+docs

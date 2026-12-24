@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .box { fill: #15171a }
+    .e { fill: #fff }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: #fff }
+      .e { fill: #15171a }
+    }
+  </style>
+  <rect class="box" width="32" height="32" rx="8" />
+  <path class="e" d="M10 8H22V11H13.5V14.5H21V17.5H13.5V21H22V24H10Z" />
+</svg>
