@@ -22,7 +22,7 @@ npm run preview
 
 Projects are listed in `src/data/projects.ts`. The first highlighted app gets the full width.
 
-Each screenshot needs a light and a dark version in `src/assets/screens`, named `<name>-light.png` and `<name>-dark.png`, at 780×1688 pixels. Smaller sizes are made during the build.
+Each screenshot needs a light and a dark version in `src/assets/screens`, named `<name>-light.png` and `<name>-dark.png`, at 780×1688 pixels. An app that is best on a big screen can have a `window` instead: one full picture for big screens and one close-up for phones and small tablets. Smaller sizes are made during the build.
 
 ## Deploying
 

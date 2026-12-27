@@ -1,0 +1,62 @@
+---
+import { getImage } from 'astro:assets'
+import type { Screen } from '../data/projects'
+
+interface Props {
+  /** For the wide panel on big screens */
+  full: Screen
+  /** For phones and small tablets, where the full picture would be too small to read */
+  closeUp: Screen
+}
+
+const { full, closeUp } = Astro.props
+
+// Rendered widths and the breakpoint, matching .window in global.css
+const wide = '(min-width: 960px)'
+const dark = '(prefers-color-scheme: dark)'
+const fullSizes = '(min-width: 1240px) 600px, 50vw'
+const closeUpSizes = '(min-width: 640px) 39vw, min(81vw, 340px)'
+
+const make = async (src: ImageMetadata, sizes: string, widths: number[], media?: string) => {
+  const [avif, webp] = await Promise.all([
+    getImage({ src, format: 'avif', widths }),
+    getImage({ src, format: 'webp', widths }),
+  ])
+  return { avif, webp, src, sizes, media }
+}
+
+const fullWidths = [480, 600, 900, 1200]
+const closeUpWidths = [300, 450, 680, 1020]
+
+// The browser takes the first one that matches
+const pictures = await Promise.all([
+  make(full.dark, fullSizes, fullWidths, `${wide} and ${dark}`),
+  make(full.light, fullSizes, fullWidths, wide),
+  make(closeUp.dark, closeUpSizes, closeUpWidths, dark),
+  make(closeUp.light, closeUpSizes, closeUpWidths),
+])
+const fallback = pictures[3]
+---
+
+<picture class="window">
+  {pictures.map(({ avif, webp, src, sizes, media }) =>
+    [avif, webp].map((image) => (
+      <source
+        media={media}
+        type={`image/${image.options.format}`}
+        srcset={image.srcSet.attribute}
+        sizes={sizes}
+        width={src.width}
+        height={src.height}
+      />
+    )),
+  )}
+  <img
+    src={fallback.webp.src}
+    alt=""
+    width={closeUp.light.width}
+    height={closeUp.light.height}
+    loading="lazy"
+    decoding="async"
+  />
+</picture>
