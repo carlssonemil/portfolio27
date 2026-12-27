@@ -166,7 +166,7 @@ footer button:hover {
   overflow: hidden;
   border-radius: 14px;
   background: var(--light);
-  color: #fff;
+  color: var(--light-text, #fff);
   text-decoration: none;
 }
 
@@ -217,9 +217,24 @@ li:first-child > .app {
   border-radius: 10.4% / 4.8%;
 }
 
+.window {
+  flex: none;
+  width: min(100%, 340px);
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--edge);
+  transition: transform 0.45s cubic-bezier(0.2, 0.85, 0.2, 1);
+}
+
+.window img {
+  width: 100%;
+  height: auto;
+}
+
 @media (prefers-color-scheme: dark) {
   .app {
     background: var(--dark);
+    color: #fff;
   }
 }
 
@@ -248,6 +263,23 @@ li:first-child > .app {
 
   li:first-child > .app p {
     font-size: clamp(16px, 1.6vw, 19px);
+  }
+}
+
+/* Room for the full window. The breakpoint is also in Window.astro. */
+@media (min-width: 960px) {
+  .apps {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  li:not(:first-child) > .app {
+    --phone: min(100%, 250px);
+  }
+
+  /* Tall enough to still reach the bottom edge when it lifts on hover */
+  .window {
+    width: 92%;
+    border-radius: 18px;
   }
 }
 
@@ -313,7 +345,7 @@ li:first-child > .app {
   display: none;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 800px) {
   /* Icon, name, space, description, space, year. The two spaces are equal,
      and every row shares the same columns through subgrid. */
   .more {
@@ -501,7 +533,7 @@ a:focus-visible .arrow {
 }
 
 @media (hover: hover) {
-  .app:hover .phone {
+  .app:hover :is(.phone, .window) {
     transform: translateY(-12px);
   }
 
@@ -527,7 +559,7 @@ a:focus-visible .arrow {
     animation: none !important;
   }
 
-  .app:hover .phone {
+  .app:hover :is(.phone, .window) {
     transform: none;
   }
 }

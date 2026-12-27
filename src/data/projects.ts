@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro'
+import benchwarm from '../assets/icons/benchwarm.svg?url'
 import blabber from '../assets/icons/blabber.svg?url'
 import interstellar from '../assets/icons/interstellar.webp?url'
 import jsonViewer from '../assets/icons/json-viewer.svg?url'
@@ -21,8 +22,17 @@ const screen = (name: string): Screen => {
   return { light, dark }
 }
 
-/** The first app gets the full width, the rest share the rows below */
-export const highlighted = [
+/** The first app gets the full width. The other two share the row below, where the last one gets two
+ * thirds on big screens. An app has phone screenshots, or a window for one that is best on a big screen. */
+export const highlighted: {
+  name: string
+  description: string
+  url: string
+  /** The text is white, unless the light colour needs another */
+  color: { light: string; dark: string; lightText?: string }
+  screens?: Screen[]
+  window?: { full: Screen; closeUp: Screen }
+}[] = [
   {
     name: 'Kvitt',
     description: 'Split bills and track shared expenses with friends.',
@@ -38,11 +48,11 @@ export const highlighted = [
     screens: [screen('stark-progress')],
   },
   {
-    name: 'Benchwarm',
-    description: 'Weighted spin-the-wheel lineup picker for game teams.',
-    url: 'https://benchwarm.emca.app/',
-    color: { light: '#b34a00', dark: '#46260c' },
-    screens: [screen('bench-match')],
+    name: 'Ledig',
+    description: 'Plan your vacation and see how many days you have left.',
+    url: 'https://ledig.emca.app/',
+    color: { light: '#ffce2b', dark: '#3b2f08', lightText: '#2e2600' },
+    window: { full: screen('ledig-calendar'), closeUp: screen('ledig-closeup') },
   },
 ]
 
@@ -56,6 +66,14 @@ export const others: {
   icon: string
   year: number
 }[] = [
+  {
+    name: 'Benchwarm',
+    description: 'Weighted spin-the-wheel lineup picker for game teams.',
+    short: 'Lineup picker for game teams.',
+    url: 'https://benchwarm.emca.app/',
+    icon: benchwarm,
+    year: 2026,
+  },
   {
     name: 'JSON Viewer',
     description: 'Formats JSON into a readable tree.',

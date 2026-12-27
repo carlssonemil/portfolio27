@@ -6,6 +6,7 @@ import Arrow from '../components/Arrow.astro'
 import Company from '../components/Company.astro'
 import Layout from '../components/Layout.astro'
 import Phone from '../components/Phone.astro'
+import Window from '../components/Window.astro'
 import { highlighted, others } from '../data/projects'
 
 const title = 'Emil Carlsson'
@@ -70,14 +71,19 @@ const smallSizes = '(min-width: 640px) min(29vw, 250px), min(57vw, 250px)'
           <a
             class="app"
             href={app.url}
-            style={`--light: ${app.color.light}; --dark: ${app.color.dark}`}
+            style={{
+              '--light': app.color.light,
+              '--dark': app.color.dark,
+              '--light-text': app.color.lightText,
+            }}
           >
             <div class="text">
               <h2>{app.name}</h2>
               <p>{app.description}</p>
             </div>
             <div class="phones">
-              {app.screens.map((screen) => (
+              {app.window && <Window {...app.window} />}
+              {app.screens?.map((screen) => (
                 <Phone
                   screen={screen}
                   sizes={i === 0 ? leadSizes : smallSizes}
